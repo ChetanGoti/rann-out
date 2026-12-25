@@ -6,6 +6,12 @@
 <title>Rann Out: The Rakhdu Gang</title>
 <meta name="description" content="A driving game in the white salt desert of Kutch. Free, open source, runs in your browser.">
 <link rel="icon" href="../front/icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rann Out">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1c1426">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <style>
   :root { --band: url(assets/band.jpg); --night: #1c1426; --ink: #2a1d22; --cream: #fbeed5; --red: #b01a14; --indigo: #26348a; --cond: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, sans-serif; --edge: max(22px, env(safe-area-inset-left)); --redge: max(22px, env(safe-area-inset-right)); --rad: 200px; }
   html, body { margin: 0; height: 100%; background: var(--ink); overflow: hidden; touch-action: none; overscroll-behavior: none; }
@@ -109,6 +115,23 @@
     body:not(.phone) .part { top: 41%; } body:not(.phone) .part strong { font-size: 46px; } body:not(.phone) .part span { font-size: 17px; } body:not(.phone) .part small { font-size: 15px; }
     body:not(.phone):not(.cine) .say { left: calc(var(--edge) + 128px); bottom: 14px; transform: none; max-width: calc(100vw - var(--edge) - var(--redge) - 128px - 262px); } body:not(.phone) .say { gap: 10px; padding: 6px 14px 7px 7px; font-size: 18px; border-radius: 12px; } body:not(.phone) .say i { width: 50px; height: 50px; } body:not(.phone) .say b { font-size: 15px; } body:not(.phone) .map { width: 108px; } body:not(.phone) .pows { gap: 7px; } body:not(.phone) .pow { width: 48px; height: 48px; } body:not(.phone) .pow svg { width: 29px; } body:not(.phone) .pow span { font-size: 11px; } body:not(.phone) .speed { bottom: 78px; } body:not(.phone) .toast { top: 150px; max-width: 220px; font-size: 15px; } body:not(.phone) .toast b { font-size: 17px; } body:not(.phone) .play:has(.toast.on) .goals3 { opacity: 0; } body.marked:not(.phone) .arrow { opacity: 0; } body:not(.phone) .heat svg { width: 32px; }
   }
+  /* ---- a phone while driving: the road first. One slim caption line, fading goals, small map, light buttons, the rest behind More ---- */
+  @keyframes hush { 0% { opacity: 0; } 6%, 82% { opacity: 1; } 100% { opacity: 0; } }
+  .phone .views { top: 8px; } .phone .views strong { font-size: 20px; } .phone .views small { margin-left: 5px; font-size: 12px; } .phone .combo { font-size: 19px; margin-left: 9px; } .phone .clip { margin-top: 1px; font-size: 12px; }
+  .phone .map { top: 38px; width: 74px; opacity: .82; } .phone .map::before { inset: -4px; } .phone .speed { top: 116px; width: 74px; font-size: 11px; } .phone .speed strong { font-size: 20px; }
+  .phone .strip { top: 8px; width: 30vw; } .phone .faces { top: 10px; right: calc(var(--redge) + 100px); } .phone .ring { width: 26px; height: 26px; } .phone .faces p { font-size: 12px; }
+  .phone:not(.cine) .goal { top: 34px; padding: 2px 10px 3px; font-size: 14px; background: #1c1426a8; opacity: 0; } .phone.free:not(.cine) .goal { top: 9px; } .phone:not(.cine) .goal.new { animation: hush 4.200s forwards; }
+  .phone:not(.cine) .play:not(.none) .say { top: 34px; bottom: auto; max-width: 54vw; gap: 8px; padding: 3px 11px 3px 3px; font-size: 14px; font-weight: 600; line-height: 1.16; color: var(--cream); background: #1c1426d0; border-radius: 9px; box-shadow: none; } .phone.free:not(.cine) .play:not(.none) .say { top: 9px; } .phone:not(.cine) .play:not(.none) .say i { width: 26px; height: 26px; border-radius: 5px; } .phone:not(.cine) .play:not(.none) .say b { display: inline; margin-right: 6px; font-size: 13px; color: #ffcf8f; } .phone:not(.cine) .play:not(.none) .say span { display: inline; } .phone:not(.cine) .play:not(.none) .say.plain { padding-left: 12px; }
+  .phone:not(.cine) .play:has(.say.on) :is(.goal, .toast, .pbar) { visibility: hidden; } .phone .arrow { top: 60px; } .phone .play:has(.heat.on) .arrow { top: 76px; } .phone .heat { top: 58px; } .phone .tilt { width: 36px; height: 38px; } .phone .arrow p { font-size: 13px; } .phone .arrow small { font-size: 12px; }
+  .phone .toast { left: calc(var(--edge) + 90px); top: 40px; max-width: 168px; padding: 4px 9px 5px; font-size: 13px; line-height: 1.2; border-left-width: 3px; background: #1c1426a8; } .phone .toast > b:first-child { margin-bottom: 1px; font-size: 15px; } .phone .toast b { font-size: 14px; } .phone .toast small { margin-top: 2px; font-size: 12px; }
+  .phone .part { top: 27%; } .phone .part strong { font-size: 32px; } .phone .part small, .phone .part span { font-size: 14px; } .phone .part em { position: fixed; left: 50%; top: calc(73vh - 6px); width: 44vw; margin: 0; translate: -50% 0; font-size: 11px; line-height: 1.25; opacity: .85; } .phone .play:has(.part.on) :is(.goal, .pbar) { visibility: hidden; }
+  .phone .pbar { top: 36px; width: 150px; gap: 6px; } .phone .pbar span { font-size: 13px; } .phone .pbar.hot span { font-size: 18px; } .phone .pbar i { height: 7px; } .phone .task { top: 142px !important; width: 130px; font-size: 13px; } .phone .mk b { font-size: 13px; } .phone .pops span { font-size: 15px; } .phone .pops .big { font-size: 19px; } .phone .dm { width: 48px; height: 48px; } .phone .dm strong { font-size: 21px; } .phone .dt b { font-size: 21px; } .phone .dt span, .phone .dt em { font-size: 13px; } .phone .banked { font-size: 16px; } .phone .banked b { font-size: 32px; }
+  .phone .pad > button { background: #1c142670; box-shadow: inset 0 0 0 1.500px #fbeed54d; } .phone .pad > button.on { background: var(--red); } .phone .pad .slide { width: 84px; height: 84px; bottom: 14px; } .phone .pad .slide svg { width: 46px; } .phone .pad :is(.brake, .nitrob) { right: calc(var(--redge) + 92px); width: 56px; height: 56px; } .phone .pad .brake { bottom: 14px; } .phone .pad .nitrob { bottom: 76px; } .phone .pad .filmb { right: calc(var(--redge) + 154px); bottom: 14px; } .phone .pad .postb { right: calc(var(--redge) + 154px); bottom: 76px; } .phone .pad :is(.slide, .brake, .nitrob, .filmb) span { font-size: 12px; animation: hush 16s forwards; }
+  .phone .pows { bottom: 140px !important; gap: 5px; } .phone .pow { width: 40px; height: 40px; background-color: #1c142680; } .phone .pow svg { width: 24px; }
+  .phone .pad :is(.pauseb, .moreb) { top: 8px; width: 42px; height: 42px; } .phone .pad .moreb { right: calc(var(--redge) + 50px); } .phone .pad .moreb svg { width: 24px; margin: auto; } .phone .pad .moreb span { display: none; }
+  .phone .pad .extra { position: absolute; display: none; right: var(--redge); top: 56px; padding: 7px; grid-template-columns: repeat(4, 54px); gap: 6px; background: #1c1426e0; border-radius: 12px; pointer-events: auto; z-index: 3; } .phone .pad.open .extra { display: grid; } .phone .pad .extra button { position: static; width: 54px; height: 52px; background: #fbeed51f; border-radius: 9px; box-shadow: none; } .phone:not(.free) .pad .extra .fb { display: none; } .phone .pad .extra button svg { width: 25px; margin: 3px auto 1px; } .phone .pad .extra button span { display: block; font-size: 11px; } .phone .play:has(.pad.open) .pows { visibility: hidden; }
+  .phone .turn svg { margin: 30px auto 40px; } .phone .pausebox { place-items: start; } .phone .pausebox .card { padding: 8px 0 12px; } .phone .pausebox .card h2 { font-size: 22px; } .phone .pausebox .row button { padding: 6px 13px; min-height: 38px; font-size: 15px; } .phone .pausebox .keys { display: none; }
+  .phone .turn .fullb { justify-self: center; padding: 13px 26px; font: 800 21px/1 var(--cond); background: var(--red); border-radius: 8px; } .phone .turn small { max-width: 270px; margin: auto; font-size: 15px; line-height: 1.35; opacity: .85; }
   @media (prefers-reduced-motion: reduce) { .goal.new, .film b, .wedge.hot, .again .ring { animation: none; } }
   @media (max-width: 830px) { .phone .strip { width: 32vw; } } @media (max-width: 760px) { .phone .strip { width: 28vw; } }
   body.cine .goal, body.cine.phone .goal { top: auto; bottom: 2vh; z-index: 5; padding: 0; color: #ffcf8f; background: none; }
@@ -165,6 +188,7 @@ const LOAD = (() => {
 <link rel="preload" as="script" href="js/life.js">
 <link rel="preload" as="script" href="js/places.js">
 <link rel="preload" as="script" href="js/hud.js">
+<link rel="preload" as="script" href="js/phone.js">
 <link rel="preload" as="script" href="js/sound.js">
 <link rel="preload" as="script" href="js/djrig.js">
 <link rel="preload" as="script" href="js/nitro.js">
@@ -188,7 +212,7 @@ const LOAD = (() => {
   if (!files.length) return; const s = document.createElement('script'); s.src = files[0] + (tries ? '?again=' + tries : ''); s.async = false; s.onload = () => next(files.slice(1), 0);
   s.onerror = () => { s.remove(); if (tries < 6 && location.protocol !== 'file:') setTimeout(next, 250 * 2 ** tries, files, tries + 1); else LOAD.fail('A part of the game is missing', location.protocol === 'file:' ? `This page could not find ${files[0]}. Keep index.html in the same folder as js, assets and vendor, then open it again.` : 'The connection was lost. Check it, then load this page again.'); };
   document.body.append(s);
-})(['vendor/three.js', 'config.js', 'assets/textures.js', 'assets/models.js', 'assets/models2.js', 'js/start.js', 'js/lines.js', 'js/save.js', 'js/gfx.js', 'js/land.js', 'js/things.js', 'js/truck.js', 'js/wreck.js', 'js/input.js', 'js/fleet.js', 'js/chai.js', 'js/crowd.js', 'js/life.js', 'js/places.js', 'js/hud.js', 'js/sound.js', 'js/djrig.js', 'js/nitro.js', 'js/ramps.js', 'js/angle.js', 'js/rivals.js', 'js/snap.js', 'js/drift.js', 'js/dress.js', 'js/story.js', 'js/wild.js', 'js/party.js', 'js/ride.js', 'js/free.js', 'js/run.js', 'js/main.js'], 0);
+})(['vendor/three.js', 'config.js', 'assets/textures.js', 'assets/models.js', 'assets/models2.js', 'js/start.js', 'js/lines.js', 'js/save.js', 'js/gfx.js', 'js/land.js', 'js/things.js', 'js/truck.js', 'js/wreck.js', 'js/input.js', 'js/fleet.js', 'js/chai.js', 'js/crowd.js', 'js/life.js', 'js/places.js', 'js/hud.js', 'js/phone.js', 'js/sound.js', 'js/djrig.js', 'js/nitro.js', 'js/ramps.js', 'js/angle.js', 'js/rivals.js', 'js/snap.js', 'js/drift.js', 'js/dress.js', 'js/story.js', 'js/wild.js', 'js/party.js', 'js/ride.js', 'js/free.js', 'js/run.js', 'js/main.js'], 0);
 </script>
 </body>
 </html>
