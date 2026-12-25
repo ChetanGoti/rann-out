@@ -139,64 +139,56 @@ const LOAD = (() => {
     /** It cannot start: say why in plain words, and what to do. */
     fail(why, how) { if (dead) return; dead = true; box.classList.add('stop'); line.textContent = why; const s = document.createElement('small'); s.textContent = how; line.after(s); }
   };
-  addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'SCRIPT') api.fail('A part of the game is missing', `This page could not find ${t.getAttribute('src')}. Keep index.html in the same folder as js, assets and vendor, then open it again.`); }, true);
   const c = document.createElement('canvas').getContext('webgl2'); if (!c) api.fail('This browser cannot draw the desert', 'The game needs 3D pictures (WebGL 2). Turn on hardware acceleration in the browser settings, or open the game in a newer browser.'); else { const x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
   api.step('Opening the map', 2, 34); return api;
 })();
 </script>
 <div id="ui"></div>
 <div id="away"><b>Paused</b><span>The desert waits. Come back to this window to drive on.</span></div>
-<script src="vendor/three.js"></script>
-<script src="config.js"></script>
-<script src="assets/textures.js"></script>
-<script src="assets/models.js"></script>
-<script src="assets/models2.js"></script>
+<link rel="preload" as="script" href="vendor/three.js">
+<link rel="preload" as="script" href="config.js">
+<link rel="preload" as="script" href="assets/textures.js">
+<link rel="preload" as="script" href="assets/models.js">
+<link rel="preload" as="script" href="assets/models2.js">
+<link rel="preload" as="script" href="js/start.js">
+<link rel="preload" as="script" href="js/lines.js">
+<link rel="preload" as="script" href="js/save.js">
+<link rel="preload" as="script" href="js/gfx.js">
+<link rel="preload" as="script" href="js/land.js">
+<link rel="preload" as="script" href="js/things.js">
+<link rel="preload" as="script" href="js/truck.js">
+<link rel="preload" as="script" href="js/wreck.js">
+<link rel="preload" as="script" href="js/input.js">
+<link rel="preload" as="script" href="js/fleet.js">
+<link rel="preload" as="script" href="js/chai.js">
+<link rel="preload" as="script" href="js/crowd.js">
+<link rel="preload" as="script" href="js/life.js">
+<link rel="preload" as="script" href="js/places.js">
+<link rel="preload" as="script" href="js/hud.js">
+<link rel="preload" as="script" href="js/sound.js">
+<link rel="preload" as="script" href="js/djrig.js">
+<link rel="preload" as="script" href="js/nitro.js">
+<link rel="preload" as="script" href="js/ramps.js">
+<link rel="preload" as="script" href="js/angle.js">
+<link rel="preload" as="script" href="js/rivals.js">
+<link rel="preload" as="script" href="js/snap.js">
+<link rel="preload" as="script" href="js/drift.js">
+<link rel="preload" as="script" href="js/dress.js">
+<link rel="preload" as="script" href="js/story.js">
+<link rel="preload" as="script" href="js/wild.js">
+<link rel="preload" as="script" href="js/party.js">
+<link rel="preload" as="script" href="js/ride.js">
+<link rel="preload" as="script" href="js/free.js">
+<link rel="preload" as="script" href="js/run.js">
+<link rel="preload" as="script" href="js/main.js">
 <script>
 'use strict';
-// ---- Built to be checked ----------------------------------------------------------------
-const params = new URLSearchParams(location.search);
-const tune = new Proxy({}, { get: (_, k) => CONFIG[k].value }); // live: tune.speed is CONFIG.speed.value
-const STEP = 1 / 60;            // simulation step in seconds; motion is per second, never per frame
-const clock = window.GAME_CLOCK || { now: () => performance.now() / 1000 }; // a check may inject one
-const CHEAP = params.get('render') === 'cheap'; // a headless shot or check: 3D draws cheap; players never see it
-let seed = Number(params.get('seed')) || CONFIG.seed;
-function rng() { // mulberry32; every gameplay random call reads this, never Math.random
-  seed = (seed + 0x6D2B79F5) | 0;
-  let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-}
-const events = []; // window.game.events: anything the game wants a run to see
+// ---- The game's files, in this order. A lost connection is not the end: the same file is asked for again, a little later each time ----------
+(function next(files, tries) {
+  if (!files.length) return; const s = document.createElement('script'); s.src = files[0] + (tries ? '?again=' + tries : ''); s.async = false; s.onload = () => next(files.slice(1), 0);
+  s.onerror = () => { s.remove(); if (tries < 6 && location.protocol !== 'file:') setTimeout(next, 250 * 2 ** tries, files, tries + 1); else LOAD.fail('A part of the game is missing', location.protocol === 'file:' ? `This page could not find ${files[0]}. Keep index.html in the same folder as js, assets and vendor, then open it again.` : 'The connection was lost. Check it, then load this page again.'); };
+  document.body.append(s);
+})(['vendor/three.js', 'config.js', 'assets/textures.js', 'assets/models.js', 'assets/models2.js', 'js/start.js', 'js/lines.js', 'js/save.js', 'js/gfx.js', 'js/land.js', 'js/things.js', 'js/truck.js', 'js/wreck.js', 'js/input.js', 'js/fleet.js', 'js/chai.js', 'js/crowd.js', 'js/life.js', 'js/places.js', 'js/hud.js', 'js/sound.js', 'js/djrig.js', 'js/nitro.js', 'js/ramps.js', 'js/angle.js', 'js/rivals.js', 'js/snap.js', 'js/drift.js', 'js/dress.js', 'js/story.js', 'js/wild.js', 'js/party.js', 'js/ride.js', 'js/free.js', 'js/run.js', 'js/main.js'], 0);
 </script>
-<script src="js/lines.js"></script>
-<script src="js/save.js"></script>
-<script src="js/gfx.js"></script>
-<script src="js/land.js"></script>
-<script src="js/things.js"></script>
-<script src="js/truck.js"></script>
-<script src="js/wreck.js"></script>
-<script src="js/input.js"></script>
-<script src="js/fleet.js"></script>
-<script src="js/chai.js"></script>
-<script src="js/crowd.js"></script>
-<script src="js/life.js"></script>
-<script src="js/places.js"></script>
-<script src="js/hud.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/djrig.js"></script>
-<script src="js/nitro.js"></script>
-<script src="js/ramps.js"></script>
-<script src="js/angle.js"></script>
-<script src="js/rivals.js"></script>
-<script src="js/snap.js"></script>
-<script src="js/drift.js"></script>
-<script src="js/dress.js"></script>
-<script src="js/story.js"></script>
-<script src="js/wild.js"></script>
-<script src="js/party.js"></script>
-<script src="js/ride.js"></script>
-<script src="js/free.js"></script>
-<script src="js/run.js"></script>
-<script src="js/main.js"></script>
 </body>
 </html>
