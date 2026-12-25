@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="plain">
+<head>
+<meta charset="utf-8">
+<script>/* a link to one mode goes straight to the game */ if (/[?&](party|free|story|mode|ride|time)\b/.test(location.search)) location.replace('play/' + location.search);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rann Out: The Rakhdu Gang</title>
+<meta name="description" content="A driving game in the white salt desert of Kutch. 25 trucks, a DJ lorry that can fly, and one long day. Free, open source, runs in your browser.">
+<meta name="theme-color" content="#1c1426">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rann Out: The Rakhdu Gang">
+<meta property="og:description" content="This lorry can fly. A free driving game in the white salt desert of Kutch, in your browser.">
+<meta property="og:url" content="https://rannout.chetangoti.com/">
+<meta property="og:image" content="https://rannout.chetangoti.com/docs/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@chetangoti">
+<link rel="icon" href="front/icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="front/poster/lorry-wide.webp" media="(min-aspect-ratio: 105/100)"><link rel="preload" as="image" href="front/poster/lorry-tall.webp" media="(max-aspect-ratio: 105/100)">
+<link rel="stylesheet" href="front/day.css">
+</head>
+<body>
+<picture class="poster"><source srcset="front/poster/lorry-tall.webp" media="(max-aspect-ratio: 105/100)"><img src="front/poster/lorry-wide.webp" alt=""></picture>
+<canvas id="sky" aria-hidden="true"></canvas>
+<a class="skip" href="play/">Skip to the game</a>
+<header>
+  <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12"/></svg><span>Sound off</span></button>
+  <a class="play" href="play/">Play</a>
+</header>
+
+<main>
+<section class="act first" data-hour="lorry" id="morning"><div class="stage">
+  <div class="words name"><h1>Rann Out</h1><i class="band"></i><p class="by">The Rakhdu Gang</p><p class="lead">A driving game in the white salt desert of Kutch.</p><p class="go"><a class="btn" href="play/">Play now</a><small>Free, in your browser. Nothing to install.</small></p></div>
+  <div class="words late"><p class="shout">This lorry can fly.</p></div>
+</div></section>
+
+<section class="act" data-hour="noon" id="noon"><div class="stage"><div class="words"><h2>Go wild.</h2><p class="lead">25 trucks, ramps and nitro. No mission, and nobody waiting for you.</p><p class="go"><a class="btn" href="play/?free&amp;time=noon">Start a free run</a></p></div></div></section>
+
+<section class="act" data-hour="sunset" id="sunset"><div class="stage"><div class="words"><h2>Five friends.<br>One sunset.</h2><p class="lead">Find them before the light goes. The Namkeen Gang heard your music, and wants it.</p><p class="go"><a class="btn" href="play/?story">Start the story</a></p></div></div></section>
+
+<section class="act" data-hour="moon" id="moon"><div class="stage"><div class="words"><h2>Full moon.<br>65 speakers.</h2><p class="lead">The whole gang, one DJ lorry, and salt as far as you can see.</p><p class="go"><a class="btn" href="play/?party&amp;ride=djlorry">Join the party</a><small>Loud music and moving coloured lights.</small></p></div></div></section>
+
+<section class="act" data-hour="ride" id="ride"><div class="stage"><form class="words pick" onsubmit="return false"><h2>Take your pick.</h2>
+  <fieldset class="rides"><legend>Vehicle</legend>
+    <label><input type="radio" name="ride" value="oont" data-go="the Oont" data-what="Yours. Loves to slide."><span>The Oont</span></label>
+    <label><input type="radio" name="ride" value="lelo" data-go="Lelo’s truck" data-what="Turns sharpest. Mostly left."><span>Lelo</span></label>
+    <label><input type="radio" name="ride" value="didi" data-go="Didi’s truck" data-what="Quickest off the line."><span>Didi</span></label>
+    <label><input type="radio" name="ride" value="thepla" data-go="Thepla Bhai’s truck" data-what="Grips, even after lunch."><span>Thepla Bhai</span></label>
+    <label><input type="radio" name="ride" value="dj" data-go="DJ Low Battery’s truck" data-what="Hard to turn, easy to slide."><span>DJ Low Battery</span></label>
+    <label><input type="radio" name="ride" value="tank" data-go="Full Tank’s truck" data-what="Slow to start, fastest of all."><span>Full Tank</span></label>
+    <label><input type="radio" name="ride" value="lorry" data-go="the drum lorry" data-what="Heavy. Four drummers on board."><span>Drum lorry</span></label>
+    <label><input type="radio" name="ride" value="djlorry" data-go="the DJ lorry" data-what="Heaviest and loudest. Mind the dancers." checked><span>DJ lorry</span></label></fieldset>
+  <fieldset class="times"><legend>Hour</legend>
+    <label><input type="radio" name="time" value="morning"><span>Morning</span></label><label><input type="radio" name="time" value="noon"><span>Noon</span></label><label><input type="radio" name="time" value="golden"><span>Golden hour</span></label><label><input type="radio" name="time" value="sunset"><span>Sunset</span></label><label><input type="radio" name="time" value="moon" checked><span>Full moon</span></label></fieldset>
+  <p class="go"><a class="btn" id="go" href="play/?party&amp;ride=djlorry&amp;time=moon">Drive the DJ lorry</a><small id="what" aria-live="polite">Heaviest and loudest. Mind the dancers.</small></p></form></div></section>
+
+<section class="act" data-hour="parts" id="code"><div class="stage"><div class="words"><h2>The whole game<br>is a web page.</h2><p class="lead">Every truck, every song and every grain of salt is made from code. It is yours to read, change and share.</p><p class="go"><a class="btn quiet" href="https://github.com/ChetanGoti/rann-out">Get the code</a><small>Open source, MIT licence.</small></p></div></div></section>
+</main>
+
+<nav class="hours" aria-label="The day"><div class="line"><i></i></div><a href="#morning">Morning</a><a href="#noon">Noon</a><a href="#sunset">Sunset</a><a href="#moon">Full moon</a><a href="#ride">Your truck</a><a href="#code">The code</a></nav>
+
+<footer>
+  <i class="band"></i>
+  <div class="foot">
+    <h2>See you on the salt.</h2>
+    <p class="go"><a class="btn" href="play/">Play now</a><a class="btn quiet" href="https://x.com/chetangoti" target="_blank" rel="noopener me">Follow on Twitter</a></p>
+    <dl>
+      <div><dt>A made-up story</dt><dd>The people, gangs and events are invented. Any likeness to real ones is by chance.</dd></div>
+      <div><dt>Leave the driving in the game</dt><dd>On a real road, wear your seat belt, keep to the limit, and never film while you drive.</dd></div>
+      <div><dt>Visiting the real Rann?</dt><dd>Get the permit, stay on the allowed way, and keep well away from the wild asses and flamingos.</dd></div>
+    </dl>
+  </div>
+</footer>
+<script src="front/day.js"></script>
+</body>
+</html>

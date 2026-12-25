@@ -1,0 +1,38 @@
+# Where each file in assets/ and vendor/ came from. origin: licensed = someone else's work, code = made by this project's own scripts.
+- path: vendor/three.js
+  origin: licensed
+  source: {product: three.js, version: "0.186.1", url: https://threejs.org}
+  licence: {id: MIT}
+  tool: "esbuild 0.28.2, one plain script for play from a file"
+  date: 2026-12-24
+  ships: true
+# assets/models2.js is the second half of assets/models.js; everything said here holds for both
+- path: assets/models.js
+  origin: code
+  tool: "Blender 5.3.1, the scripts in blender/ (truck, lorry, djlorry, ramp, camel, hut and scenery, folk, moves, people, ass, gang, props), packed by blender/pack.mjs. The bodies of the people start from the MPFB 2.0.18 add-on's base person, rig and clothes, which are CC0; the shapes, clothes, colours and moves were then changed by the scripts"
+  source: {product: "MakeHuman / MPFB base person and system assets, for the people only", url: https://static.makehumancommunity.org/about/license.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-24
+  ships: true
+- path: assets/textures.js
+  origin: code
+  tool: "Blender 5.3.1, the scripts in blender/ (surfaces, textiles, lorry_art, camel_coat, the hut and folk painters), packed by blender/pack.mjs. The skin, hair and some cloth of the people are baked from the MPFB 2.0.18 system assets, which are CC0"
+  source: {product: "MakeHuman / MPFB system assets, for the people only", url: https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html}
+  licence: {id: CC0-1.0}
+  date: 2026-12-24
+  ships: true
+- path: assets/loading.mp4
+  origin: code
+  tool: "Recorded from the game itself, then ffmpeg for the loop"
+  date: 2026-12-25
+  ships: true
+- path: assets/loading.jpg
+  origin: code
+  tool: "The first picture of assets/loading.mp4"
+  date: 2026-12-25
+  ships: true
+- path: assets/band.jpg
+  origin: code
+  tool: "The embroidered band cut out of the game's own cloth texture (assets/textures.js)"
+  date: 2026-12-25
+  ships: true

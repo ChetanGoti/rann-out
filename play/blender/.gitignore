@@ -1,0 +1,3 @@
+# intermediate models and textures; the packed ones the game loads are in assets/
+build/
+__pycache__/
